@@ -1,0 +1,29 @@
+{
+  "name": "tipjar-dapp",
+  "version": "1.0.0",
+  "description": "A decentralized application for sending ETH tips with messages",
+  "scripts": {
+    "test": "hardhat test",
+    "lint": "solhint 'contracts/**/*.sol'",
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "hardhat verify --network sepolia",
+    "start:frontend": "cd frontend && npm run dev",
+    "docker:up": "docker-compose -f docker/docker-compose.yml up --build"
+  },
+  "devDependencies": {
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-etherscan": "^3.1.7",
+    "chai": "^4.3.7",
+    "ethereum-waffle": "^4.0.10",
+    "ethers": "^5.7.2",
+    "hardhat": "^2.14.0",
+    "hardhat-deploy": "^0.11.29",
+    "solhint": "^3.4.1"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_CONTRACT_ADDRESS=${NEXT_PUBLIC_CONTRACT_ADDRESS}
+    networks:
+      - tipjar-net
+
+  hardhat:
+    image: trufflesuite/ganache-cli:latest
+    ports:
+      - "8545:8545"
+    networks:
+      - tipjar-net
+
+networks:
+  tipjar-net:
+    driver: bridge
